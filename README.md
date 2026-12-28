@@ -198,6 +198,20 @@ building a transcoder or a Stratux-style replacement feed.
   (ForeFlight ID `0x65`, AHRS sub-message, discovery behavior):
   <https://www.foreflight.com/connect/spec/>
 
+## Protocol specification, SDK guide, and macOS bridge
+
+- [`docs/PROTOCOL.md`](docs/PROTOCOL.md) — hardware-verified wire protocol:
+  transport, GDL90 framing/CRC, `0x26` AES-128-ECB Ciphertext Stealing, decoded
+  `0x25` / `0x27` / `0x28` message layouts, `0x21` → `0x14` traffic, `0x65 0x01`
+  AHRS output, the `/stats` JSON schema, and the `/settings/` API.
+- [`docs/SDK_INTEGRATION.md`](docs/SDK_INTEGRATION.md) — language-agnostic guide
+  for building a Sentry → standard GDL90 + `0x65 0x01` AHRS bridge.
+- [`macos-bridge/`](macos-bridge/) — SwiftPM `SentryCore` library and native
+  macOS SwiftUI app (SentryBridge).
+
+No decryption keys are included in these docs or in `macos-bridge/`; keys are
+supplied by the user at runtime.
+
 ## Legal / ethical note
 
 This is interoperability research on a device we own, to use our own hardware
